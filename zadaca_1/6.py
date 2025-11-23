@@ -46,4 +46,7 @@ for point in points:
     else:
         print(f"Tocka {point} se NE nalazi na kruznici")
 
-print(f"{on_circle_count} tocaka na kruznici od ukupno {len(points)} unesenih ({round(on_circle_count / len(points), 4) * 100}%)")
+if len(points) == 0:
+    print("Niste unijeli nijednu tocku.")
+else:
+    print(f"{on_circle_count} tocaka na kruznici od ukupno {len(points)} unesenih ({round(on_circle_count / len(points), 4) * 100}%)")

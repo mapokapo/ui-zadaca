@@ -13,14 +13,19 @@ import random
 
 
 def loto642():
-    picked_numbers = set(random.sample(range(1, 42), 7))
+    picked_numbers = set(random.sample(range(1, 43), 7))
     bonus_number = picked_numbers.pop()
 
     return (picked_numbers, bonus_number)
 
 
-guessed = {int(n.strip())
-           for n in input("Unesite 6 brojeva (npr. 1,2,3,4,5,6): ").split(",")}
+guessed = [int(n.strip())
+           for n in input("Unesite 6 brojeva (npr. 1,2,3,4,5,6): ").split(",")]
+guessed = set(guessed[:6])
+if len(guessed) < 6:
+    print("Morate unijeti 6 jedinstvenih brojeva!")
+    exit()
+
 (picked, bonus) = loto642()
 correct = (picked | {bonus}) & guessed
 
@@ -32,7 +37,7 @@ if len(correct) == 0:
     exit()
 
 print(f"Pogodjeni brojevi: {correct} ({len(correct)})")
-print(f"Pogodjen bonus: {"DA" if bonus in guessed else "NE"}")
+print(f"Pogodjen bonus: {'DA' if bonus in guessed else 'NE'}")
 print(f"Suma pogodjenih brojeva: {sum(correct)}")
 print(f"Najmanji pogodjeni broj: {min(correct)}")
 print(f"Najveci pogodjeni broj: {max(correct)}")
